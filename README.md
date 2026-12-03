@@ -1,25 +1,27 @@
-# Gestión de Operaciones — Grupo 1
+# Gestión de Operaciones — Grupo 1 (AutoPartes Sur)
 
-## Pronóstico de demanda de filtros automotrices
+## Pronóstico de demanda y planificación agregada de la producción
 
-### Resumen ejecutivo
+Proyecto semestral de **Gestión de Operaciones** (Universidad San Sebastián, Sede Bellavista) para el caso **AutoPartes Sur** (filtros de aire automotrices).
 
-El Sprint 1 tuvo como objetivo construir un pronóstico mensual de demanda para AutoPartes Sur utilizando la serie histórica de enero de 2020 a diciembre de 2024. La base contiene 60 observaciones mensuales completas, sin valores faltantes, fechas duplicadas, demandas no positivas ni meses ausentes.
+### Estructura del repositorio
 
-La validación respetó el orden temporal: los modelos se entrenaron con los datos de enero de 2020 a diciembre de 2023 y se evaluaron sobre enero a diciembre de 2024. Se compararon una línea base Naive estacional, Holt-Winters aditivo, Random Forest y modelos SARIMA identificados mediante el procedimiento Box-Jenkins.
+```text
+.
+├── Proyecto_AutoPartes_Sur_Sprint1_y_Sprint2.ipynb   # Notebook integrado (Parte I + Parte II en CPLEX)
+├── dashboard_resultados.html                         # Dashboard interactivo autocontenido (Panel Parte I y II + sliders CPLEX)
+├── Informe_Final_AutoPartes_Sur.docx                 # Informe ejecutivo final
+├── datos/
+│   └── Proyecto_Filtros_Automotrices.xlsx            # Fuente única de datos (Demanda_Historica y Parametros)
+└── resultados/                                       # Tablas CSV, gráficos PNG y modelo .lp generados por el notebook
+```
 
-El modelo seleccionado fue **SARIMA (2,0,2)(0,1,1)₁₂**, priorizado entre los candidatos cuyos residuos superaron las pruebas de Ljung-Box en los rezagos 6 y 12. En la validación de 2024 obtuvo los siguientes resultados:
+### Resumen de resultados
+- **Sprint 1 — Pronóstico (SARIMA `(2,0,2)(0,1,1)₁₂`):** MAE `438,57`, RMSE `502,41`, MAPE `4,63%`, sesgo `−92,80` filtros en validación 2024; proyección 2025 de **115.529 filtros** con intervalos al 95%.
+- **Sprint 2 — Planificación agregada (IBM ILOG CPLEX / `docplex`):** óptimo verificado (`código 101`, `gap = 0,0000%`) con costo total mínimo de **\$701.426.409 CLP** (`\$6.071/filtro`), dotación de `12 → 19` trabajadores (`7` contrataciones, `0` despidos), `246,1 h` extra, `0` subcontratación y `0` backlog al cierre de diciembre.
+- **Sensibilidad y equilibrio gaussiano:** 6 escenarios operacionales comparados + escenario de equilibrio bajo demanda normal con recargo `+50%` a contrataciones adicionales y margen de literatura (`27,85%` = `\$2.341/filtro` → `\$10.000 c/IVA`), alcanzando equilibrio en $z^* = +0{,}1206\,\sigma$ (`+643` filtros, `\$705.689.360 CLP`).
 
-| Indicador | Resultado |
-|---|---:|
-| MAE | 438,57 filtros |
-| RMSE | 502,41 filtros |
-| MAPE | 4,63% |
-| Sesgo (real − pronóstico) | −92,80 filtros |
-| Pronóstico total para 2025 | 115.529 filtros |
-
-La selección de SARIMA se fundamentó en su menor MAE y RMSE, un MAPE competitivo, bajo sesgo absoluto y residuos sin autocorrelación significativa. El modelo se reentrenó con las 60 observaciones disponibles para generar el pronóstico de enero a diciembre de 2025, acompañado de intervalos de predicción al 95%.
-
-Los resultados obtenidos proporcionan una base cuantitativa para desarrollar la planificación agregada de producción del Sprint 2.
-
-> Hecho con amor por el Equipo 1 y Copilot. 
+### Ejecución en Google Colab o local
+1. Abrir `Proyecto_AutoPartes_Sur_Sprint1_y_Sprint2.ipynb` en Google Colab o Jupyter.
+2. Ejecutar todas las celdas en orden (*Entorno de ejecución → Reiniciar sesión y ejecutar todo*).
+3. El notebook detecta `datos/Proyecto_Filtros_Automotrices.xlsx` (o lo descarga automáticamente desde GitHub en Colab), instala `docplex` y `cplex` automáticamente si no están disponibles, guarda todos los CSV/PNG/LP en `resultados/` y regenera `dashboard_resultados.html` en la raíz.

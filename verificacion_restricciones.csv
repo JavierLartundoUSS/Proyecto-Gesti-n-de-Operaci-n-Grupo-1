@@ -1,0 +1,14 @@
+﻿,Cumple
+"R1: Continuidad de dotación (W_t = W_t-1 + H_t - F_t, W_0=12)",True
+R2: Contrataciones <= 4 trabajadores/mes,True
+R3: Despidos <= 2 trabajadores/mes,True
+"R4: Balance mensual inventario/backlog (I_0=600, B_0=0)",True
+R5: Prod. regular <= W_t × 176 h × 3.6 filtros/h,True
+R6: Prod. HE = 3.6 × Horas extra (h),True
+R7: Horas extra <= 22 h/trabajador·mes,True
+"R8: Subcontratación <= 2,800 filtros/mes",True
+R9: Backlog mensual <= 7.0% de la demanda,True
+R10: Backlog final (mes 12) = 0,True
+"Dominio: W, H, F enteros y >= 0",True
+"Dominio: P, O, HE, S, I, B no negativos",True
+"Dominio: P, O, S, I, B enteros (filtros)",True

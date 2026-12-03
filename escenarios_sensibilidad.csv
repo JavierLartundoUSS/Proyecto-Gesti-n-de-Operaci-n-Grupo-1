@@ -1,0 +1,7 @@
+﻿Escenario,Estado,Costo total (CLP),Contrataciones,Despidos,Dotación máx.,Horas extra (h),Subcontr. (filtros),Inv. acum. (filtro-mes),Backlog acum. (filtro-mes),Verificación OK,Δ vs base (CLP),Δ vs base (%)
+Base (SARIMA central),Óptimo verificado,701426408.8888888,7,0,19,246.11111111111114,0,2318,92,True,0.0,0.0
+Demanda en límite inferior 95%,Óptimo verificado,637298195.5555556,5,0,17,4.444444444444445,0,6386,0,True,-64128213.333333254,-9.142543326094192
+Demanda en límite superior 95%,Óptimo verificado,765144573.3333334,8,0,20,6.666666666666667,0,4436,193,True,63718164.44444454,9.084084037465713
+Dotación fija (sin contratar ni despedir),Óptimo verificado,722684062.2222222,0,0,12,3010.2777777777774,12856,3701,0,True,21257653.333333373,3.0306320184047624
+Sin subcontratación,Óptimo verificado,701426408.8888888,7,0,19,246.11111111111114,0,2318,92,True,0.0,0.0
+Backlog máximo 0%,Óptimo verificado,701535786.6666666,7,0,19,270.83333333333337,0,2333,0,True,109377.77777779102,0.015593621282531047
